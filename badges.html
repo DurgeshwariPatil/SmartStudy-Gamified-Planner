@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievement Badges</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+background: radial-gradient(circle at top, #0f172a, #020617);
+color:#e2e8f0;
+font-family:'Poppins',sans-serif;
+padding:40px;
+}
+
+h1{
+text-align:center;
+font-family:'Orbitron',sans-serif;
+color:#818cf8;
+margin-bottom:40px;
+}
+
+.badges{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.badge{
+background:rgba(15,23,42,0.7);
+border:1px solid rgba(99,102,241,0.3);
+padding:25px;
+border-radius:16px;
+text-align:center;
+transition:0.3s;
+}
+
+.badge span{
+font-size:2rem;
+display:block;
+margin-bottom:10px;
+}
+
+.badge h3{
+color:#22d3ee;
+font-family:'Orbitron',sans-serif;
+}
+
+.badge p{
+color:#94a3b8;
+font-size:0.9rem;
+}
+
+.badge:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px rgba(99,102,241,0.6);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Achievement Badges 🏅</h1>
+
+<div class="badges">
+
+<div class="badge">
+<span>🔥</span>
+<h3>Consistency Hero</h3>
+<p>Study 5 days in a row</p>
+</div>
+
+<div class="badge">
+<span>⚡</span>
+<h3>Focus Master</h3>
+<p>2 hour deep focus</p>
+</div>
+
+<div class="badge">
+<span>🎯</span>
+<h3>Goal Crusher</h3>
+<p>Complete weekly goal</p>
+</div>
+
+<div class="badge">
+<span>🚀</span>
+<h3>Fast Learner</h3>
+<p>Finish 3 tasks in a day</p>
+</div>
+
+<div class="badge">
+<span>🏆</span>
+<h3>Top Performer</h3>
+<p>Top 5 leaderboard</p>
+</div>
+
+<div class="badge">
+<span>💎</span>
+<h3>XP Collector</h3>
+<p>Earn 500 XP points</p>
+</div>
+
+</div>
+
+</body>
+</html>
