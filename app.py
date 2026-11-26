@@ -7,6 +7,7 @@ API runs at http://localhost:5000
 from flask import Flask, request, jsonify, render_template, session
 import json, os, hashlib, sqlite3
 from datetime import datetime, date
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY")
@@ -69,7 +70,7 @@ def init_db():
     conn.close()
 
 def hash_pw(pw):
-    return hashlib.sha256(pw.encode()).hexdigest()
+    return generate_password_hash(pw)
 
 def xp_to_level(xp):
     return max(1, xp // 100 + 1)
