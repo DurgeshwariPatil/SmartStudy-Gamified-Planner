@@ -9,7 +9,11 @@ import json, os, hashlib, sqlite3
 from datetime import datetime, date
 
 app = Flask(__name__)
-app.secret_key = "smartstudy_secret_2026"
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY environment variable is not set")
+
 DB_PATH = os.path.join(os.path.dirname(__file__), "smartstudy.db")
 
 # ─── Database ────────────────────────────────────────────────────────────────
