@@ -127,11 +127,12 @@ def login():
     email = data.get("email", "").strip()
     password = data.get("password", "")
     conn = get_db()
-    user = conn.execute("SELECT * FROM users WHERE email=? AND password_hash=?",
-                        (email, hash_pw(password))).fetchone()
-    if not user:
-        conn.close()
-        return jsonify({"error": "Invalid email or password"}), 401
+user = conn.execute("SELECT * FROM users WHERE email=?",
+                    (email,)).fetchone()
+
+if not user or not check_password_hash(user["password_hash"], password):
+    conn.close()
+    return jsonify({"error": "Invalid email or password"}), 401
 
     today = date.today()
     last = user["last_login"]
