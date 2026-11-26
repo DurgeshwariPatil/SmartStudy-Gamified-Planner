@@ -7,14 +7,9 @@ API runs at http://localhost:5000
 from flask import Flask, request, jsonify, render_template, session
 import json, os, hashlib, sqlite3
 from datetime import datetime, date
-from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY")
-
-if not app.secret_key:
-    raise RuntimeError("SECRET_KEY environment variable is not set")
-
+app.secret_key = "smartstudy_secret_2026"
 DB_PATH = os.path.join(os.path.dirname(__file__), "smartstudy.db")
 
 # ─── Database ────────────────────────────────────────────────────────────────
@@ -70,7 +65,7 @@ def init_db():
     conn.close()
 
 def hash_pw(pw):
-    return generate_password_hash(pw)
+    return hashlib.sha256(pw.encode()).hexdigest()
 
 def xp_to_level(xp):
     return max(1, xp // 100 + 1)
@@ -127,12 +122,11 @@ def login():
     email = data.get("email", "").strip()
     password = data.get("password", "")
     conn = get_db()
-user = conn.execute("SELECT * FROM users WHERE email=?",
-                    (email,)).fetchone()
-
-if not user or not check_password_hash(user["password_hash"], password):
-    conn.close()
-    return jsonify({"error": "Invalid email or password"}), 401
+    user = conn.execute("SELECT * FROM users WHERE email=? AND password_hash=?",
+                        (email, hash_pw(password))).fetchone()
+    if not user:
+        conn.close()
+        return jsonify({"error": "Invalid email or password"}), 401
 
     today = date.today()
     last = user["last_login"]
