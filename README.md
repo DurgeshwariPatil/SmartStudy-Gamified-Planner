@@ -26,6 +26,10 @@ This project was developed as a learning and portfolio project to explore Python
 | CSS3 | Styling and layout |
 | JavaScript | Frontend interactivity |
 
+## 🚧 Project Status
+
+SmartStudy is a personal learning and portfolio project currently under development. The application interface and several backend components have been created. However, user authentication and study task management are still being worked on, and the complete application is not yet fully functional.
+
 ## 🎮 How It Works
 
 1. Register or log in to your account.
